@@ -44,6 +44,11 @@ export const EditProfileDrawer = ({
   const [uploading, setUploading] = useState(false);
 
   const handleSave = async () => {
+    const bucketName = process.env.EXPO_PUBLIC_SUPABASE_BUCKET_NAME;
+    if (!bucketName) {
+      throw new Error('EXPO_PUBLIC_SUPABASE_BUCKET_NAME environment variable is not set');
+    }
+
     setValidationError('');
     setUploading(true);
 
@@ -59,7 +64,7 @@ export const EditProfileDrawer = ({
         const filePath = `avatars/${fileName}`;
 
         const { data, error: uploadError } = await supabase.storage
-          .from('appboilerplate')
+          .from(bucketName)
           .upload(filePath, decode(newImageData.base64), {
             contentType: `image/${newImageData.fileExtension}`,
             upsert: true,
@@ -71,7 +76,7 @@ export const EditProfileDrawer = ({
 
         if (data) {
           const { data: publicUrlData } = supabase.storage
-            .from('appboilerplate')
+            .from(bucketName)
             .getPublicUrl(filePath);
 
           profileData.avatar_url = `${publicUrlData.publicUrl}?t=${new Date().getTime()}`;
