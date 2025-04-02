@@ -28,6 +28,13 @@
     "error_avatar": "Failed to select avatar. Please try again.",
     "input_placeholder_name": "Enter your full name"
   },
+  "ai": {
+    "tab_label": "AI",
+    "page_title": "AI Joke Generator",
+    "generate_button": "Generate a Joke with AI",
+    "generating_button": "Generating...",
+    "joke_placeholder": "Your joke will appear here..."
+  },
   "category": {
     "development": "Development",
     "productivity": "Productivity",
