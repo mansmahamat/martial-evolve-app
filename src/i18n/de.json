@@ -28,6 +28,13 @@
       "error_avatar": "Fehler beim Auswählen des Avatars. Bitte erneut versuchen.",
       "input_placeholder_name": "Gib deinen vollständigen Namen ein"
     },
+    "ai": {
+      "tab_label": "KI",
+      "page_title": "KI Witzgenerator",
+      "generate_button": "Generiere einen Witz mit KI",
+      "generating_button": "Generiere...",
+      "joke_placeholder": "Dein Witz erscheint hier..."
+    },
     "category": {
       "development": "Entwicklung",
       "productivity": "Produktivität",
