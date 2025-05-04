@@ -27,6 +27,7 @@ module.exports = {
             }
         },
         android: {
+            edgeToEdgeEnabled: true,
             adaptiveIcon: {
                 foregroundImage: config.general.icon,
                 backgroundColor: "#ffffff"
@@ -50,6 +51,7 @@ module.exports = {
                 : []),
             "expo-router",
             "expo-localization",
+            "expo-web-browser",
             [
                 "@react-native-google-signin/google-signin",
                 {
