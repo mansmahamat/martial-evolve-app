@@ -1,8 +1,10 @@
 import { createContext, type PropsWithChildren, useEffect, useState } from 'react';
+import { Platform } from 'react-native';
 import Purchases, { type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
 
 const APIKeys = {
-    apple: process.env.EXPO_PUBLIC_REVENUE_CAT_API_KEY_APPLE
+    apple: process.env.EXPO_PUBLIC_REVENUE_CAT_API_KEY_APPLE,
+    google: process.env.EXPO_PUBLIC_REVENUE_CAT_API_KEY_GOOGLE,
 }
 
 interface RevenueCatContextProps {
@@ -22,8 +24,9 @@ export const RevenueCatProvider = ({ children }: PropsWithChildren) => {
 
     useEffect(() => {
         void (async () => {
-            if (!APIKeys.apple) return;
-            Purchases.configure({apiKey: APIKeys.apple});
+            const apiKey = Platform.OS === 'ios' ? APIKeys.apple : APIKeys.google;
+            if (!apiKey) return;
+            Purchases.configure({ apiKey });
             Purchases.addCustomerInfoUpdateListener(setCustomerInfo);
             await loadCurrentOffering();
         })()

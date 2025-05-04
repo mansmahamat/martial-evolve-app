@@ -53,18 +53,18 @@ export default function RootLayout() {
   }
 
   return (
-    <SessionProvider>
-      <QueryClientProvider client={queryClient}>
-        <KeyboardProvider>
-          <RevenueCatProvider>
-            <ConditionalPostHogProvider>
+    <RevenueCatProvider>
+      <ConditionalPostHogProvider>
+        <SessionProvider>
+          <QueryClientProvider client={queryClient}>
+            <KeyboardProvider>
               <ThemeProvider>
-                  <Slot />
+                <Slot />
               </ThemeProvider>
-            </ConditionalPostHogProvider>
-          </RevenueCatProvider>
-        </KeyboardProvider>
-      </QueryClientProvider>
-    </SessionProvider>
+            </KeyboardProvider>
+          </QueryClientProvider>
+        </SessionProvider>
+      </ConditionalPostHogProvider>
+    </RevenueCatProvider>
   );
 }
