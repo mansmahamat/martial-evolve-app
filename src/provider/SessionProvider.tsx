@@ -65,8 +65,9 @@ export const SessionProvider = ({ children }: PropsWithChildren) => {
 
     const inProtectedGroup = segments[0] === '(protected)';
     const inPublicGroup = segments[0] === '(public)';
+    const isUpdatePasswordRoute = segments[1] === 'update-password';
 
-    if (session && !inProtectedGroup) {
+    if (session && !inProtectedGroup && !isUpdatePasswordRoute) {
       void (async () => {
         await Promise.all([
           signInWithOneSignal(session.user.id, session.user.email),

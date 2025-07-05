@@ -2,19 +2,21 @@ import { useEffect } from 'react';
 import * as Linking from 'expo-linking';
 import { useSetSession } from './auth/useSetSession';
 import { parseSupabaseUrl } from '@/lib/supabase';
+import { useRouter } from 'expo-router';
 
 /**
  * Handles deep links from the app
  */
 export const useDeepLink = () => {
   const { setSession } = useSetSession();
+  const router = useRouter();
 
   useEffect(() => {
     const handleDeepLink = (event: Linking.EventType) => {
       const url = parseSupabaseUrl(event.url);
       const { path, queryParams } = Linking.parse(url);
 
-      if (path === '(protected)/update-password') {
+      if (path && path.includes('update-password')) {
         const { access_token, refresh_token } = queryParams as {
           access_token?: string;
           refresh_token?: string;
@@ -26,6 +28,7 @@ export const useDeepLink = () => {
           void setSession({
             access_token,
             refresh_token,
+            onSuccess: () => router.replace('/update-password'),
           });
         }
       }
@@ -44,5 +47,5 @@ export const useDeepLink = () => {
     return () => {
       subscription.remove();
     };
-  }, []);
+  }, [setSession, router]);
 };
