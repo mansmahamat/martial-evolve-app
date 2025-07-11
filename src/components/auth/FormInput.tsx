@@ -48,6 +48,11 @@ const FormInput: React.FC<FormInputProps> = ({
               onSubmitEditing={onSubmitEditing}
               returnKeyType={onSubmitEditing ? 'done' : 'next'}
               type={isVisible ? 'text' : 'password'}
+              {...(isPassword && {
+                autoComplete: 'off',
+                passwordRules: '',
+                textContentType: 'none',
+              })}
             />
             {isPassword && (
               <InputSlot onPress={handleToggleVisibility} className="pr-3">

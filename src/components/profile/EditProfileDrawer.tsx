@@ -60,7 +60,11 @@ export const EditProfileDrawer = ({
       }
 
       if (newImageData) {
-        const fileName = `${user?.id}.${newImageData.fileExtension}`;
+        if (!user?.id) {
+          throw new Error('User ID is required for avatar upload');
+        }
+
+        const fileName = `${user.id}.${newImageData.fileExtension}`;
         const filePath = `avatars/${fileName}`;
 
         const { data, error: uploadError } = await supabase.storage
@@ -71,6 +75,7 @@ export const EditProfileDrawer = ({
           });
 
         if (uploadError) {
+          console.error('Upload error:', uploadError);
           throw new Error(`Failed to upload avatar: ${uploadError.message}`);
         }
 
@@ -104,7 +109,7 @@ export const EditProfileDrawer = ({
   const handleChangeAvatar = async () => {
     try {
       const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        mediaTypes: ['images'],
         allowsEditing: true,
         aspect: [1, 1],
         quality: 1,

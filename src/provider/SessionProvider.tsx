@@ -19,12 +19,14 @@ type SessionContextProps = {
   user: User | null;
   session: Session | null;
   initialized?: boolean;
+  refreshUser: () => Promise<void>;
 };
 
 export const SessionContext = createContext<SessionContextProps>({
   user: null,
   session: null,
   initialized: false,
+  refreshUser: async () => {},
 });
 
 export const SessionProvider = ({ children }: PropsWithChildren) => {
@@ -36,6 +38,13 @@ export const SessionProvider = ({ children }: PropsWithChildren) => {
 
   const { identifyUser: identifyPosthogUser } = useIdentifyUser();
   const { identifyUser: identifyRevenueCatUser, logout: logoutRevenueCat } = useContext(RevenueCatContext);
+
+  const refreshUser = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user) {
+      setUser(user);
+    }
+  };
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange(async (event, session) => {
@@ -108,6 +117,7 @@ export const SessionProvider = ({ children }: PropsWithChildren) => {
         user,
         session,
         initialized,
+        refreshUser,
       }}>
       {children}
     </SessionContext.Provider>
