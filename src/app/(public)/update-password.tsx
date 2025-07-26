@@ -21,7 +21,7 @@ import { Pressable } from '@/components/ui';
 import GuestLayout from '../../components/GuestLayout';
 import { useRouter } from 'expo-router';
 import { useUpdatePassword } from '@/hooks/auth/useUpdatePassword';
-import {Icon} from "@/components/ui/icon";
+import { Icon } from "@/components/ui/icon";
 
 const updatePasswordSchema = z
   .object({
@@ -52,7 +52,10 @@ const UpdatePasswordScreen = () => {
   const onSubmit = async (data: UpdatePasswordSchema) => {
     await updatePassword({
       newPassword: data.password,
-      onSuccess: () => reset(),
+      onSuccess: () => {
+        reset();
+        router.replace('/(protected)/(tabs)/home');
+      },
     });
   };
 
@@ -154,4 +157,4 @@ const UpdatePassword = () => {
   );
 };
 
-export default UpdatePassword;
+export default UpdatePassword; 

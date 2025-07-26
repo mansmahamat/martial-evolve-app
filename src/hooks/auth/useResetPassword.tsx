@@ -21,7 +21,7 @@ export const useResetPassword = () => {
   }: ResetPasswordParams) => {
     setIsLoading(true);
 
-    const redirectTo = Linking.createURL('/(protected)/update-password');
+    const redirectTo = Linking.createURL('/update-password');
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo,
     });

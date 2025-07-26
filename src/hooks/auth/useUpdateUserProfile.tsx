@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useSimpleToast } from '../useSimpleToast';
+import { useSession } from '../useSession';
 import type { AuthError } from '@supabase/auth-js';
 import { type User } from '@supabase/supabase-js';
 
@@ -13,6 +14,7 @@ type UserProfileParams = {
 export const useUpdateUserProfile = () => {
   const [isLoading, setIsLoading] = useState(false);
   const { showToast } = useSimpleToast();
+  const { refreshUser } = useSession();
 
   const updateUserProfile = async ({
     data,
@@ -30,6 +32,7 @@ export const useUpdateUserProfile = () => {
       showToast('error', 'Failed to update the user profile');
       onError?.(error);
     } else {
+      await refreshUser();
       showToast('success', 'Profile updated successfully');
       onSuccess?.();
     }
