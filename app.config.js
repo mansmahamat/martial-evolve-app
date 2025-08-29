@@ -100,7 +100,7 @@ module.exports = {
                 origin: false
             },
             eas: {
-                projectId: config.general.easProjectId
+                projectId: "4ebd390e-7528-4b78-b7aa-453975f08e75"
             },
         }
     }

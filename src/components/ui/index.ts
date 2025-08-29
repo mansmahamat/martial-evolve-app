@@ -1,13 +1,13 @@
-// export * from './linear-gradient';
+ // export * from './linear-gradient';
 // export * from './accordion';
 // export * from './actionsheet';
 // export * from './alert';
 export * from './alert-dialog';
 export * from './avatar';
-// export * from './badge';
+export * from './badge';
 export * from './box';
 export * from './button';
-// export * from './card';
+export * from './card';
 export * from './center';
 export * from './checkbox';
 export * from './divider';

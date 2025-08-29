@@ -10,7 +10,14 @@
     "preview": {
       "distribution": "internal"
     },
-    "production": {}
+    "production": {
+      "env": {
+          "EXPO_PUBLIC_SUPABASE_URL":"https://mvuwtdqojcescgykulmo.supabase.co",
+          "EXPO_PUBLIC_SUPABASE_ANON_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im12dXd0ZHFvamNlc2NneWt1bG1vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MjMyMjY5NzUsImV4cCI6MjAzODgwMjk3NX0.pa52prz7d88-0mAuX32J_Oeu3FSgtGTntKMxrhIxEUc",
+          "EXPO_PUBLIC_SUPABASE_BUCKET_NAME":"avatars"
+
+      }
+    }
   },
   "submit": {
     "production": {}

@@ -17,6 +17,20 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+      'medium-purple': {
+        50: '#f7f3ff',
+        100: '#efe9fe',
+        200: '#e2d6fe',
+        300: '#cbb5fd',
+        400: '#ad8bfa',
+        500: '#8b5cf6',
+        600: '#713aed',
+        700: '#5e28d9',
+        800: '#4e21b6',
+        900: '#421d95',
+        950: '#2a1065',
+},
+
         primary: {
           0: 'rgb(var(--color-primary-0)/<alpha-value>)',
           50: 'rgb(var(--color-primary-50)/<alpha-value>)',

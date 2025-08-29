@@ -24,7 +24,7 @@ const ScrollNavigator = ({
                   key={option.value}
                   className={`my-0.5 py-1 ${
                     activeTab === option.value ? 'border-b-[3px]' : 'border-b-0'
-                  } border-outline-900 hover:border-b-[3px] ${
+                  } border-medium-purple-950 hover:border-b-[3px] ${
                     activeTab === option.value
                       ? 'hover:border-outline-900'
                       : 'hover:border-outline-200'

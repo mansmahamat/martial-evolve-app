@@ -3,8 +3,8 @@ import { useFonts } from 'expo-font';
 import { Slot } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import React, { useEffect, useState } from 'react';
-import 'react-native-reanimated';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { SessionProvider } from '@/provider/SessionProvider';
 import { RevenueCatProvider } from '@/provider/RevenueCatProvider';
@@ -53,18 +53,20 @@ export default function RootLayout() {
   }
 
   return (
-    <RevenueCatProvider>
-      <ConditionalPostHogProvider>
-        <SessionProvider>
-          <QueryClientProvider client={queryClient}>
-            <KeyboardProvider>
-              <ThemeProvider>
-                <Slot />
-              </ThemeProvider>
-            </KeyboardProvider>
-          </QueryClientProvider>
-        </SessionProvider>
-      </ConditionalPostHogProvider>
-    </RevenueCatProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      {/* <RevenueCatProvider> */}
+        <ConditionalPostHogProvider>
+          <SessionProvider>
+            <QueryClientProvider client={queryClient}>
+              <KeyboardProvider>
+                <ThemeProvider>
+                  <Slot />
+                </ThemeProvider>
+              </KeyboardProvider>
+            </QueryClientProvider>
+          </SessionProvider>
+        </ConditionalPostHogProvider>
+      {/* </RevenueCatProvider> */}
+    </GestureHandlerRootView>
   );
 }

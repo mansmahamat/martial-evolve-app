@@ -6,15 +6,15 @@
 const config = {
     general: {
         // You can find more information about the general setup in our docs: https://docs.native.express/setup/introduction
-        appName: 'Native Express', // TODO: replace with your app name
-        owner: "your-expo-account-username", // TODO replace with owner (optional) 
-        slug: 'native-express', // TODO: replace with your app slug
+        appName: 'BJJ Evolve GYM', // TODO: replace with your app name
+        owner: "mansdesmez", // TODO replace with owner (optional) 
+        slug: 'martial-evolve', // TODO: replace with your app slug
         splashScreen: './src/assets/images/logo.png',
         icon: './src/assets/images/icon.png',
         scheme: 'nativeexpress', // TODO: replace with your app scheme
-        iosBundleIdentifier: 'com.robinfaraj.nativeexpress', // TODO: Enter your iOS bundle identifier
-        androidPackageName: 'com.robinfaraj.nativeexpress', // TODO: Enter your Android package name
-        easProjectId: 'c3746970-9ea0-4a59-8860-c60b982261c9', // TODO: Enter your EAS project ID
+        iosBundleIdentifier: 'com.mansdesmez.martialevolve', // TODO: Enter your iOS bundle identifier
+        androidPackageName: 'com.mansdesmez.martialevolve', // TODO: Enter your Android package name
+      projectId: "4ebd390e-7528-4b78-b7aa-453975f08e75"
     },
     googleOauth: {
         // More information about Google OAuth in our docs: https://docs.native.express/authentication/overview
